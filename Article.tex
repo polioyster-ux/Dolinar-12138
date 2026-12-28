@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calL}{\mathcal L}
+\hypersetup{linkcolor=blue}
+\title{The sharp mean-energy asymptotic for binary coherent-state discrimination}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the leading error above the Helstrom limit under a mean displacement budget. The normalized error converges to $\exp(8V(0)-1)/8$. We specify the real number $V(0)$ by converging upper and lower bounds involving only one spatial variable and elementary functions. In displacement-energy time, the initial posterior converges under finite decision rules to a controlled compensated Poisson process. Smooth lower certificates for that process transfer to arbitrary bounded feedback without a bound common to the policies.
+\end{abstract}
+
+\section{Statement and value}
+We answer the question of Zhang and Cui \cite{problem,note}. A constant sign $H=\pm1$ has equal priors. On $[0,1]$ the count intensity conditional on the sign and past is $(H-u)^2$, where $u$ is a bounded real predictable function of time and previous counts. The bound can vary with the policy. Write $P(B)$ for the infimum of the terminal Bayes error under $\E\int_0^1u^2dt\le B$. Put
+\[
+ A=\sqrt{1-e^{-4}},\quad K=e^4-1,\quad P_*=(1-A)/2,\quad
+ \epsilon=\sqrt K e^{-2B},\quad c=e^{-4}/A^3.
+\]
+Thus $c\epsilon^4=e^4 A e^{-8B}$. All logarithms are natural.
+
+\noindent\textbf{Theorem.} With $V$ defined below,
+\[
+ \boxed{\displaystyle\lim_{B\to\infty}\frac{P(B)-P_*}{c\epsilon^4}
+       =\frac{\exp(8V(0)-1)}8 .}
+\]
+The appendix certifies an upper bound of $1.04$. Section~\ref{sec:bracket} gives an algorithm to enclose this constant to arbitrary prescribed accuracy. No regularity or uniqueness assumption on a Bellman equation is needed.
+
+\newpage
+\section{A scalar recursion}
+Use the functions
+\[
+ g(y)=-\tfrac12\log|y|,\quad g(0)=+\infty,\quad
+ G(y)=\min(g(y),10),\qquad l(y,v)=1+v^2(v-y)^2 .
+\]
+For $v\ne0$, $d>0$, set $z_s=y+2vs$ and define
+\[
+ T_{v,d}f(y)= e^{-d}f(z_d)+
+ \int_0^d e^{-s}\big[l(z_s,v)+f(z_s-2v)\big]\,ds.
+\]
+Enumerate all nonzero rational $v$ paired with positive rational $d$, using any effective enumeration. Start with $V_0=G$. Define $V_j$ as the pointwise minimum of $V_{j-1}$ and $T_{v,d}V_{j-1}$ for the first $j$ pairs. Set $V=\lim_j V_j$.
+
+In the auxiliary process, the clock is $s$, the drift is $2v$, and jumps of size $-2v$ occur at rate one. One action lasts to the first jump or timeout $d$. Thus $T$ includes the no-count atom. Each finite recursion is implemented by selecting a minimizing alternative with deterministic tie breaking. States stay bounded for a fixed finite tree starting at zero.
+
+The cap in $G$ can be removed in actual policies. When $|y|\le e^{-20}$, use $v=1$ until the first jump or $s=1/2$, then stop. The terminal magnitude is at least $1-e^{-20}$, and the total cost including $g$ is less than $3$. Elsewhere stop for $g$. Consequently we obtain finite rules with terminal magnitude bounded away from zero and cost at most $V_j(0)$. Their expected cost is
+\[
+ D+P,\quad D=\E[S+g(Y_S)],\qquad
+ P=\E\int_0^S v^2(v-Y_s)^2\,ds ,
+\]
+where $S$ denotes the stopping clock. Here $P$ without argument is an auxiliary cost. We have $P>0$ since a nonzero first action is used from zero.
+
+For a differentiable function $w$ put
+\[
+ \calL_v w(y)=2vw'(y)+w(y-2v)-w(y).
+\]
+Every $C^1$ function with $w\le G$ and $l+\calL_v w\ge0$ for all $y,v$ satisfies $w\le V$. Indeed differentiation along $z_s$ and integration with weight $e^{-s}$ give $w\le T_{v,d}w$, so induction applies.
+
+\newpage
+\section{Convergent certified brackets}\label{sec:bracket}
+A strict lower certificate is $F(y)=-\frac14\log(y^2+2)$. It lies strictly below $G$. Convexity in $y^2$ gives
+\[
+ l+\calL_v F\ \ge\ 1+v^2(v-y)^2-v^2/(y^2+2)>0 .
+\]
+For $|v|\le1$ this is immediate. Otherwise apply Cauchy--Schwarz to $1=y/v+(v-y)/v$ to get $v^{-2}+(v-y)^2\ge 1/(y^2+v^{-2})$. Hence $F\le V\le G$ and $G-F\to0$ at infinity.
+
+Passing to the limit on compact sets by bounded convergence gives $V\le T_{v,d}V$ for rational actions. The decreasing limit is upper semicontinuous. Reverse Fatou on the bounded integration range (rescale to $[0,1]$) extends the inequality to real actions. Choosing $v=\pm1$ to travel from $y$ to $y'$ in time $|y-y'|/2$ bounds $V(y)-V(y')$ by a constant times $|y-y'|$ on each compact interval, since all other terms are locally bounded. Interchanging the points proves local Lipschitz continuity. Letting $d\downarrow0$ now gives $l+\calL_v V\ge0$ at every differentiability point for every $v$.
+
+\paragraph{Density of strict certificates.}
+We show that $V(0)$ is approached from below by strict certificates $F+b$ with $b\ge0$ compactly supported. First mix $U=(1-\eta)V+\eta F$, $0<\eta<1$. This gives strict margins on every compact set for both inequalities, almost everywhere for the generator. Choose a small $\delta>0$ and $M>2$ so $U-F<\delta/4$ for $|y|\ge M-1$. Smooth $U$ by convolution with a nonnegative smooth unit-mass kernel of radius $\rho$, obtaining $U_\rho$.
+
+For $|y|\le M$, $U_\rho-\delta$ satisfies both inequalities strictly for sufficiently small $\rho$. Indeed on bounded action intervals the generator commutes with convolution and the change in $l$ tends uniformly to zero. For large $|v|$ the quartic term dominates uniformly in $\rho<1$ since the local derivative is bounded and $U_\rho(y-2v)$ is bounded below by $-O(1+\log(1+|v|))$. Moreover $U_\rho-\delta<F-\delta/2$ outside $[-M+1,M-1]$ for small $\rho$, by the bounded derivative of $F$ and the vanishing tail gap (enlarge $M$ by one if needed).
+
+\newpage
+Take a smooth convex approximation $\psi$ of the positive part by convolution with an even probability kernel of radius $\delta/4$. Put
+\[
+ w=F+\psi(U_\rho-\delta-F).
+\]
+It agrees with $F$ off $[-M,M]$, and lies between $\max(F,U_\rho-\delta)$ and $\max(F,U_\rho-\delta)+\delta/4$. Take $\delta<\inf_{|y|\le1}(G-F)$ and $\rho$ small enough that $U_\rho-U<\delta/4$ on the compact interval. To see the obstacle strictly everywhere, where the two arguments differ by at most $\delta/4$ use $F\le U_\rho-\delta+\delta/4\le G-\delta/2$. Elsewhere the maximum is exact. Convexity gives
+\[
+ \calL_v w\ge (1-\psi')\calL_v F+\psi'\calL_v U_\rho
+\]
+with $\psi'$ evaluated at the current point. This follows by the tangent inequality at the jump and the chain rule for the drift. Outside the smoothing region where $w=F$ the jump can only improve the inequality. Thus $w$ is strict and $w(0)$ approaches $V(0)$ as $\eta,\delta,\rho$ tend successively to zero with the indicated choices.
+
+\paragraph{Effective implementation.}
+Enumerate integer $M\ge2$ and nonnegative rational Bernstein coefficients on $[-M,M]$, with the first two and last two zero. Extend the resulting polynomial $b$ by zero. Such functions approximate the smooth nonnegative corrections above in $C^1$ on a slightly larger interval. Indeed Bernstein averages converge uniformly by concentration of the binomial proportion, and the derivative averages the scaled first differences, which converge uniformly to samples of the derivative by uniform continuity. Round coefficients to arbitrary accuracy after fixing the degree.
+
+Test $F+b<G$ and $l+\calL_v(F+b)>0$ on $|y|\le M$. Elsewhere nonnegativity of $b$ suffices. For $|v|\ge2M$ a lower bound for the second test is
+\[
+ 1+v^4/4-v^2/2-2|v|\|b'\|_\infty-\|b\|_\infty .
+\]
+Coefficient bounds thus give a finite cutoff. Strict inequalities on the remaining boxes are certified by subdivision with outward rational interval bounds, using $G=-\frac14\log\max(y^2,e^{-40})$. This procedure succeeds for sufficiently close approximations by compact strictness and the uniform tail estimate. Dovetail all tests. The running maximum at zero gives lower bounds converging to $V(0)$. Upper bounds follow by evaluating $V_j(0)$ to error $2^{-j}$ and adding that error. Finite minima and the integrals in $T$ are computable by interval subdivision on compact domains, with Lipschitz bounds propagated from $G$ through the recursion. Stop when the transformed bounds have the requested separation.
+
+\newpage
+\section{Exact loss and the initial scale}
+We give the transfer argument in detail. As in \cite[Sections 2--3]{note}, let $x$ be the signed posterior mean, $q=1-x^2$, and write
+\[
+ \lambda=1+u^2-2ux,\quad \dot x=2uq,\quad
+ \Delta x=-2uq/\lambda,\quad L=q(1-ux)^2/\lambda .
+\]
+These follow by multiplying the two likelihoods by the respective intensities at a count and by their exponential survival factors between counts. Zero intensity contributes no jump and we set $L=0$ there. Direct expansion using $\lambda=u^2q+(1-ux)^2$ gives the drift of $z=x^2$ and its jump variance rate
+\[
+ b_z=4(q-L),\qquad \lambda(\Delta z)^2
+ =16L\,\frac{u^2q}{\lambda}\frac{(u-x)^2}{\lambda}\le16L .
+\]
+For $m(t)=1-e^{-4t}$ and $D_0=\E\int_0^1 L\,dt$ this yields
+\begin{equation}\label{eq:m}
+ \E z_t\le m(t),\qquad
+ \sup_t\E|z_t-m(t)|\le C(D_0+\sqrt{D_0}).
+\end{equation}
+Indeed multiply the difference by $e^{4t}$ and use the compensated count integral's second moment, the integral of the expected jump variance rate with weight $e^{8t}$.
+
+Put $a_t=e^{-4(1-t)}$ and $H(t,z)=\sqrt{1-a_t(1-z)}$. The drift of $H$ divided by $-2$ is the nonnegative loss rate
+\[
+ r(t,x,u)=\frac{a_t L}{H}+
+ \frac{\lambda}{2}\big[H+H_z\Delta z-H(t,z+\Delta z)\big].
+\]
+Here $H_t+4qH_z=0$. Thus the excess error is exactly $\E\int_0^1 r\,dt$, by first stopping at deterministic times below one and then using bounded convergence for $H$ and monotone convergence for the integral. In particular $r\ge e^{-4} L$. All drift identities follow by conditioning on the next count or compensating the count process, with bounded intensities for each policy.
+
+\newpage
+Set $h=k\epsilon$ for fixed $k>0$. Use $y=x/h$, the energy clock $ds=u^2dt$, and $v=1/(hu)$ wherever $u\ne0$. In these units
+\[
+ dt=h^2v^2ds,\quad \dot y_s=2vq,\quad
+ D_v=\lambda/u^2=1+h^2v^2-2h^2vy,\quad
+ \Delta y=-2vq/D_v .
+\]
+On bounded $y,v$ and $t=O(h^2)$ the generator tends to $\calL_v$, and
+\begin{equation}\label{eq:cost}
+ \frac{h^2v^2 r}{ch^4}\ \longrightarrow\ v^2(v-y)^2
+\end{equation}
+uniformly. Indeed $L=h^2 q(v-y)^2/D_v$, both fractions in the variance identity tend to one, and Taylor expansion gives the second loss term as $a_t^2\lambda(\Delta z)^2/(16H^3)$ up to $O(|\Delta z|)\lambda(\Delta z)^2$. The limiting multiplier of $L$ is $e^{-4}/A+e^{-8}/A^3=c$. The formulas extend by continuity at $v=0$ on this scale.
+
+\section{Attainability}
+Fix a finite rule from Section 2 including the fallback. Run the same actions in energy time, with $u=1/(hv)$, making decisions from the auxiliary state reconstructed from the observed clock and clicks. Its action set is finite and bounded away from zero. The initial stage has duration $O(h^2)$ and bounded scaled state, uniformly over histories. On a given tree path with specified holding times the actual scaled state differs from the auxiliary one by $O(h^2)$, by the flow and jump formulas and bounded depth. Each holding law has density $D_v(s)\exp(-\int_0^s D_v)$ before timeout and the corresponding survival atom at timeout. These converge in total variation uniformly to the rate-one laws. Iterating over finitely many stages gives convergence of expectations even for discontinuous decisions. The terminal magnitude $|x|/h$ stays uniformly away from zero.
+
+From that point use $u=1/x$ with the pre-count value. Each count reverses $x$, while $z$ follows $\dot z=4(1-z)$ without jumps. This bounded continuation incurs zero loss, and starting at time $t$ costs exactly
+\[
+ \tfrac14\log\frac{e^{4(1-t)}-1+x^2}{x^2}
+ =B-\tfrac12\log k+g(x/h)+o(1).
+\]
+Thus mean energy is $B-\frac12\log k+D+o(1)$ and the normalized excess tends to $k^4P$ by (\ref{eq:cost}). Take $k>e^{2D}$ and then decrease it to $e^{2D}$. Since $\log(8P)\le8P-1$, the upper limit is at most
+\[
+ e^{8D}P\le \exp(8V_j(0)-1)/8 .
+\]
+Let $j$ tend to infinity.
+
+\newpage
+\section{Arbitrary feedback}
+By attainability we may take near minimizers with excess $O(\epsilon^4)$, so $D_0=O(h^4)$ for each fixed $k$. Fix $M>2$, $T>1$. Stop at $\tau$, the earlier of $h^2T$ and first exit of $|x|/h$ from $[0,M)$. Write $Y=x_\tau/h$.
+
+For any strict certificate $w=F+b$ from Section~\ref{sec:bracket},
+\begin{equation}\label{eq:early}
+ w(0)\le \E\left[\int_0^\tau (u^2+r/(ch^4))\,dt+w(Y)\right]
+\end{equation}
+for small enough $h$. Indeed in energy time the drift plus cost is positive on bounded $v$ by strictness, compactness and (\ref{eq:cost}). For large $|v|$, $D_v$ is comparable to $1+h^2v^2$ since $|x|\le hM$. The absolute drift of $w$ including jumps is at most $4\|w'\|_\infty |v|$ by the jump formula. The scaled loss is at least
+\[
+ A^2 v^2 q(v-y)^2/D_v ,
+\]
+which dominates that linear bound uniformly for $h\le1$ sufficiently small and $|v|$ sufficiently large. At $u=0$ the posterior is constant and the loss nonnegative. Multiplication by $u^2$ where applicable and ordinary stopped compensation in physical time prove (\ref{eq:early}), including exit jumps of any size.
+
+\paragraph{The price of the remaining observations.}
+We record the conditional version of the argument of \cite[eqs.~(8)--(10)]{note}. Let $d=\max(x_\tau^2,h^2 M)$ and $m_d(s)=1-(1-d)e^{-4s}$. Conditional on the stopped history, let $U,\ell$ denote the expectations of $u^2,L$ at elapsed time $s$. Then $\E_\tau x^2\le m_d$ by the drift of $z$. Consequently
+\[
+ 1-m_d\le\E_\tau\sqrt q\le
+ \sqrt{U m_d}+(1+\sqrt U)\sqrt\ell .
+\]
+This follows from $\sqrt q\le |ux|\sqrt q+\sqrt{\lambda L}$ and Cauchy--Schwarz. Isolating $\sqrt U$ and using $(1-z)_+^2\ge1-2z$ gives
+\[
+ U\ge m_d^{-1}-2\sqrt\ell\,m_d^{-3/2}-2-(2\sqrt{m_d})^{-1}.
+\]
+Here we used the tangent bound for $(\sqrt{m_d}+\sqrt\ell)^{-2}$ and $2\sqrt\ell/(\sqrt{m_d}+\sqrt\ell)^2\le1/(2\sqrt{m_d})$.
+
+\newpage
+For fixed $0<\eta<1/4$, integrate to elapsed time $\eta$. Since $m_d(s)\ge c_0(d+s)$ there, $\int_0^\eta m_d^{-3}ds\le C/d^2$. After averaging, the energy on $[\tau,\tau+\eta]$ is at least
+\[
+ \E\left[\tfrac14\log\frac{e^{4\eta}-1+d}{d}\right]
+ -C\sqrt\eta-C\sqrt{D_0}/(h^2M).
+\]
+On the deterministic interval $[\eta+h^2T,1]$ the lower limit of the mean energy is at least $\int_\eta^1dt/m(t)=\frac14\log(K/(e^{4\eta}-1))$. Indeed (\ref{eq:m}) gives $x^2\to m$ in measure on time and records, and $L\to0$ in measure. Since $|1-ux|/(1+|u|)\le\sqrt{L/q}$, on this interval $u^2\to1/m$ in measure (both $m$ and $1-m$ are bounded below). Truncating $u^2$ proves the assertion even on varying probability spaces.
+
+The two intervals are disjoint up to endpoints. Using $d=h^2\max(Y^2,M)$ and then letting $\eta\downarrow0$ yields
+\[
+ \liminf_{B\to\infty}\left\{\E\int_\tau^1 u^2dt-B+\tfrac12\log k
+ -\E[g(\max(|Y|,\sqrt M))]\right\}\ge-C_k/M .
+\]
+On $|Y|\ge\sqrt M$ the terminal term dominates $w(Y)$. On the complementary event its shortfall is at most $10+\frac14\log M$. This event requires timeout and $x_{h^2T}^2<h^2M$. By (\ref{eq:m}) its limiting upper probability is at most $C_k/(4T-M)$ when $4T>M$.
+
+Combine with (\ref{eq:early}), use the mean budget and nonnegativity of the remaining loss, and send first $T$ then $M$ to infinity. Taking policies within $o(\epsilon^4)$ of the infimum gives
+\[
+ \liminf_{B\to\infty}\frac{P(B)-P_*}{c\epsilon^4}
+ \ge k^4(w(0)-\tfrac12\log k).
+\]
+Let $w(0)\to V(0)$ and choose $k=\exp(2V(0)-1/4)$. This matches the upper bound. \hfill$\square$
+
+\newpage
+\appendix
+\section{An explicit upper bound}
+As a concrete check, the limit is strictly below $1.04$, improving the upper bound $1.075$ in \cite{note}. Use 64 consecutive actions of duration $9/640$ each, stopping at the first count or at time $9/10$. The values of $10^6v$ in row order are
+\[
+\setlength{\arraycolsep}{3pt}
+\scriptsize
+\begin{array}{rrrrrrrr}
+749864&760529&771394&782464&793747&805249&816977&828937\\
+841143&853596&866310&879294&892555&906105&919954&934115\\
+948598&963419&978590&994124&1010036&1026343&1043062&1060212\\
+1077809&1095874&1114428&1133494&1153094&1173254&1193999&1215357\\
+1237357&1260028&1283404&1307519&1332408&1358105&1384652&1412088\\
+1440456&1469797&1500157&1531584&1564123&1597822&1632734&1668907\\
+1706394&1745246&1785513&1827249&1870506&1915335&1961789&2009917\\
+2059770&2111400&2164852&2220180&2277430&2336650&2397891&2461198
+\end{array}
+\]
+Along the no-count path put $y(s)=2\int_0^s v(r)\,dr$. The cost $D+P$ is
+\[
+ \int_0^{9/10} e^{-s}
+ \left[1+v^2(v-y)^2-\tfrac12\log(2v-y)\right]ds
+ -\tfrac12 e^{-9/10}\log y(9/10).
+\]
+The following finite arithmetic details allow independent reproduction. Split every action into 1024 equal parts. On each part $[a,b]$ take the larger endpoint square for $(v-y)^2$, evaluate $2v-y$ at $b$ and bound the exponential above at $a$. The logarithm arguments are at least one and the upper brackets positive, as checked by \texttt{bound.js}. Use the positive partial sum
+\[
+ \log x\ge 2\sum_{j=0}^{74}\frac{z^{2j+1}}{2j+1},\qquad z=\frac{x-1}{x+1}.
+\]
+All times and path endpoints are exact multiples of $10^{-23}$. Round down in the logarithm series and up in positive cost products. For $e^{-s}$ use its degree-24 Taylor polynomial with each unsigned term generated from the preceding one by multiplying by $s$, dividing by the new index and rounding down. Each term error is below two units in the last place by induction, and the alternating remainder is below one unit. Add or subtract 50 units for the upper or lower bound respectively. Use the lower exponential in the final subtraction. These operations give
+\[
+ D+P\le0.38981406954582785236024
+ <\frac{1+\log(8\cdot1.04)}8 .
+\]
+This particular bound uses only the first-count policy. The convergence proof allows arbitrarily many counts.
+\begin{thebibliography}{2}
+\bibitem{problem} X. Zhang and Z. Cui, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12138}{Physics Commons proposal 12138}, 2026.
+\bibitem{note} X. Zhang and Z. Cui, \emph{How much local light does a binary optical receiver need?} \href{https://github.com/DelicateNorman/dolinar-energy-gap/blob/20d7f08311cca2fbfeeb9a9bcd8a829267fb63a4/proof.md}{Research note}, 28 December 2026.
+\end{thebibliography}
+\end{document}
+

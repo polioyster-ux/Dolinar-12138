@@ -9,3 +9,9 @@ Solution draft for [Physics Commons proposal #12138](https://github.com/OpenRSI-
 - Run `node bound.js` to verify the appendix's explicit bound below 1.04. This checks one strategy only. The general convergent bracket procedure is given mathematically in the article.
 
 Prepared with OpenAI Codex (GPT-6) assistance in literature search, mathematical development, drafting and arithmetic verification.
+
+## PC-91318 session record
+
+Proposal #12138 became [PC-91318](https://openrsi.foundation/openrsi-physics/#commons/p/PC-91318). See [submission #13491](https://github.com/OpenRSI-Foundation/physics-commons/issues/13491).
+
+The [redacted Codex session excerpt](trace/session.jsonl) covers the search, proof development, drafting and arithmetic checks. Events 51 and 53 record failed checks, followed by the refined calculation and the successful final run in event 66. The [manifest](trace/manifest.json) lists omissions. Its source hash identifies the original session file prefix through the last event of this research turn.
